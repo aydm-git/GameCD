@@ -2,19 +2,10 @@
 
 let cart = getCart();
 
-const gameSelect = document.getElementById('game');
-const addBtn     = document.getElementById('addBtn');
 const checkoutBtn = document.getElementById('checkoutBtn');
 
-GAMES.forEach(function (game) {
-  const option = document.createElement('option');
-  option.value = game.id;
-  option.textContent = game.title + ' — ' + money(game.price);
-  gameSelect.appendChild(option);
-});
-
 function clearErrors() {
-  ['name', 'email', 'phone', 'game', 'qty', 'promo', 'agree'].forEach(function (id) {
+  ['name', 'email', 'phone', 'promo', 'agree'].forEach(function (id) {
     setError(id, '');
   });
 }
@@ -33,12 +24,10 @@ function getOrderSettings() {
   };
 }
 
-/* ВАЛИДАЦИЯ */
 function validateForm() {
   clearErrors();
   let ok = true;
 
-  /* ФИО */
   const name = document.getElementById('name').value.trim();
   const namePattern = /^[А-Яа-яЁёA-Za-z][А-Яа-яЁёA-Za-z\s-]{1,49}$/;
   if (!namePattern.test(name) || name.split(/\s+/).length < 2) {
@@ -46,7 +35,6 @@ function validateForm() {
     ok = false;
   }
 
-  /* EMAIL */
   const email = document.getElementById('email').value.trim();
   const emailPattern = /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/;
   if (!emailPattern.test(email)) {
@@ -54,34 +42,18 @@ function validateForm() {
     ok = false;
   }
 
-  /* ТЕЛЕФОН */
   const phoneDigits = document.getElementById('phone').value.replace(/\D/g, '');
   if (phoneDigits.length < 10 || phoneDigits.length > 11) {
     setError('phone', 'Телефон должен содержать 10–11 цифр');
     ok = false;
   }
 
-  /* ИГРА */
-  if (!gameSelect.value) {
-    setError('game', 'Выберите игру из каталога');
-    ok = false;
-  }
-
-  /* КОЛИЧЕСТВО */
-  const qty = Number(document.getElementById('qty').value);
-  if (!Number.isInteger(qty) || qty < 1 || qty > MAX_QTY) {
-    setError('qty', 'Количество — целое число от 1 до ' + MAX_QTY);
-    ok = false;
-  }
-
-  /* ПРОМОКОД */
   const promoCode = document.getElementById('promo').value.trim().toUpperCase();
   if (promoCode !== '' && !(promoCode in PROMOS)) {
-    setError('promo', 'Неверный промокод. Доступны: GAME10, CD2024');
+    setError('promo', 'Неверный промокод. Доступен: GAME2026');
     ok = false;
   }
 
-  /* СОГЛАСИЕ */
   if (!document.getElementById('agree').checked) {
     setError('agree', 'Необходимо согласиться с условиями заказа');
     ok = false;
@@ -90,7 +62,6 @@ function validateForm() {
   return ok;
 }
 
-/* ФОРМА */
 function saveFormState() {
   localStorage.setItem(FORM_KEY, JSON.stringify({
     name: document.getElementById('name').value,
@@ -98,9 +69,7 @@ function saveFormState() {
     phone: document.getElementById('phone').value,
     promo: document.getElementById('promo').value,
     delivery: document.querySelector('input[name="delivery"]:checked').value,
-    gift: document.getElementById('gift').checked,
-    game: gameSelect.value,
-    qty: document.getElementById('qty').value
+    gift: document.getElementById('gift').checked
   }));
 }
 
@@ -118,10 +87,6 @@ function applyFormState(state) {
   const radio = document.querySelector('input[name="delivery"][value="' + state.delivery + '"]');
   if (radio) radio.checked = true;
   document.getElementById('gift').checked = Boolean(state.gift);
-  if (state.game && GAMES.some(function (g) { return g.id === state.game; })) {
-    gameSelect.value = state.game;
-  }
-  if (state.qty) document.getElementById('qty').value = state.qty;
 }
 
 function prefillFromProfile() {
@@ -132,41 +97,6 @@ function prefillFromProfile() {
   document.getElementById('phone').value = user.phone;
 }
 
-/* ДОБАВЛЕНИЕ В КОРЗИНУ */
-addBtn.addEventListener('click', function () {
-  if (!validateForm()) {
-    const firstInvalid = document.querySelector('.invalid');
-    if (firstInvalid) firstInvalid.focus();
-    return;
-  }
-
-  const gameId = gameSelect.value;
-  const game   = GAMES.find(function (g) { return g.id === gameId; });
-  const qty    = Number(document.getElementById('qty').value);
-
-  const existing = cart.find(function (item) { return item.id === game.id; });
-  if (existing) {
-    existing.qty = Math.min(MAX_QTY, existing.qty + qty);
-    existing.image = game.image;
-  } else {
-    cart.push({
-      id: game.id,
-      title: game.title,
-      price: game.price,
-      qty: qty,
-      image: game.image
-    });
-  }
-
-  saveCartToStorage(cart);
-  saveFormState();
-  document.getElementById('orderResult').style.display = 'none';
-  renderCart();
-  updateCartBadge();
-  document.getElementById('cartSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
-});
-
-/* РАСЧЁТ */
 function calcTotals() {
   const settings = getOrderSettings();
   let subtotal    = 0;
@@ -206,7 +136,6 @@ function calcTotals() {
   };
 }
 
-/* КОРЗИНА */
 function renderCart() {
   const emptyEl     = document.getElementById('cartEmpty');
   const tableEl     = document.getElementById('cartTable');
@@ -296,7 +225,6 @@ document.getElementById('orderForm').addEventListener('reset', function () {
   clearErrors();
 });
 
-/* ОФОРМЛЕНИЕ */
 checkoutBtn.addEventListener('click', function () {
   if (cart.length === 0) return;
 
@@ -317,6 +245,8 @@ checkoutBtn.addEventListener('click', function () {
   const totals     = calcTotals();
   const totalDiscs = cart.reduce(function (s, item) { return s + item.qty; }, 0);
   const orderNumber = Math.floor(Math.random() * 9000) + 1000;
+
+  saveFormState();
 
   addOrder(user.email, {
     id: orderNumber,
@@ -354,22 +284,10 @@ checkoutBtn.addEventListener('click', function () {
   resultEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
 });
 
-/* СТАРТ */
 (function () {
-  const preselect = localStorage.getItem(PRESELECT_KEY);
   const saved = loadFormState();
-
   if (saved) applyFormState(saved);
   else prefillFromProfile();
-
-  if (preselect) {
-    gameSelect.value = preselect;
-    localStorage.removeItem(PRESELECT_KEY);
-    clearErrors();
-    if (window.location.hash === '#orderSection') {
-      document.getElementById('orderSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  }
 
   renderCart();
   updateCartBadge();

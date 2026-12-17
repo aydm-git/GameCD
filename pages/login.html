@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вход — GameCD</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="index.html" class="logo">GAME<span>CD</span></a>
+
+    <nav class="top-nav">
+      <a href="index.html#catalogSection" class="nav-pill">▦ Каталог</a>
+      <a href="index.html#catalogSection" class="nav-link">Steam</a>
+      <a href="index.html#catalogSection" class="nav-link">PlayStation</a>
+      <a href="index.html#catalogSection" class="nav-link">Xbox</a>
+      <a href="cart.html#orderSection" class="nav-link">Донат</a>
+      <a href="cart.html" class="nav-link">Корзина</a>
+    </nav>
+
+    <div class="top-actions">
+      <a href="index.html#catalogSection" class="icon-btn" title="Поиск">🔍</a>
+      <a href="account.html" class="icon-btn" title="Профиль">♥</a>
+      <a href="cart.html" class="icon-btn cart-icon" title="Корзина">🛒<span id="cartBadge" class="cart-badge">0</span></a>
+      <nav class="header-nav" id="headerNav"></nav>
+    </div>
+  </div>
+</header>
+
+<main class="page-wrap">
+  <section class="auth-page">
+    <h2>Вход в личный кабинет</h2>
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <label for="loginEmail">E-mail *</label>
+        <input type="text" id="loginEmail" placeholder="Aydemir7949@gmail.com" autocomplete="username">
+        <span class="error" id="err-loginEmail"></span>
+      </div>
+
+      <div class="field">
+        <label for="loginPassword">Пароль *</label>
+        <input type="password" id="loginPassword" placeholder="Минимум 6 символов" autocomplete="current-password">
+        <span class="error" id="err-loginPassword"></span>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" id="loginBtn">Войти</button>
+        <a href="register.html" style="align-self:center;color:#a29bfe;text-decoration:none;font-size:14px;">Нет аккаунта? Зарегистрироваться</a>
+      </div>
+    </form>
+  </section>
+</main>
+
+<script src="../js/auth.js"></script>
+<script src="../js/auth-pages.js"></script>
+</body>
+</html>

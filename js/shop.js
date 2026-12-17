@@ -1,99 +1,30 @@
 'use strict';
 
 const GAMES = [
-  {
-    id: 'g1', title: 'ВЕДЬМАК 3', genre: 'RPG', price: 4493,
-    badge: '🔥 Хит продаж', badgeType: '',
-    image: 'image/witcher3.jpg'
-  },
-  {
-    id: 'g2', title: 'Red Dead Redemtion 2', genre: 'Экшен', price: 3599,
-    badge: '⚡ Новинка', badgeType: 'badge-new',
-    image: 'image/rdr2.jpg'
-  },
-  {
-    id: 'g3', title: 'Grand Theft Auto 6', genre: 'Экшен', price: 7999,
-    badge: '🔥 Акция', badgeType: 'badge-sale', timer: '05:24:15',
-    image: 'image/gta6.png'
-  },
-  {
-    id: 'g4', title: 'Subnautica 2', genre: 'Выживание', price: 1800,
-    badge: '🔥 Хит продаж', badgeType: '',
-    image: 'image/subnautica2.jpg'
-  },
-  {
-    id: 'g5', title: 'Watch Dogs', genre: 'Экшен', price: 1099,
-    badge: '', badgeType: '',
-    image: 'image/watchdogs1.jpg'
-  },
-  {
-    id: 'g6', title: 'Watch Dogs 2', genre: 'Экшен', price: 2499,
-    badge: '', badgeType: '',
-    image: 'image/watchdogs2.jpg'
-  },
-  {
-    id: 'g7', title: 'PRAGMATA', genre: 'Экшен', price: 3500,
-    badge: '⚡ Новинка', badgeType: 'badge-new',
-    image: 'image/pragmata.jpg'
-  },
-  {
-    id: 'g8', title: '007 First Light', genre: 'Экшен', price: 4591,
-    badge: '⚡ Новинка', badgeType: 'badge-new',
-    image: 'image/007-first-light.jpg'
-  },
-  {
-    id: 'g9', title: 'The Last of Us Part I', genre: 'Экшен', price: 6520,
-    badge: '🔥 Хит продаж', badgeType: '',
-    image: 'image/tlou1.jpg'
-  },
-  {
-    id: 'g10', title: 'The Last of Us Part II Remastered', genre: 'Экшен', price: 2897,
-    badge: '', badgeType: '',
-    image: 'image/tlou2.jpg'
-  },
-  {
-    id: 'g11', title: 'Forza Horizon 5', genre: 'Гонки', price: 2999,
-    badge: '🔥 Хит продаж', badgeType: '',
-    image: 'image/forza5.jpg'
-  },
-  {
-    id: 'g12', title: 'Forza Horizon 6', genre: 'Гонки', price: 5299,
-    badge: '⚡ Новинка', badgeType: 'badge-new',
-    image: 'image/forza6.jpg'
-  },
-  {
-    id: 'g13', title: 'Hollow Knight: Silksong', genre: 'Экшен', price: 710,
-    badge: '⚡ Новинка', badgeType: 'badge-new',
-    image: 'image/silksong.jpg'
-  },
-  {
-    id: 'g14', title: 'Mortal Kombat 11', genre: 'Файтинг', price: 507,
-    badge: '', badgeType: '',
-    image: 'image/mk11.jpg'
-  },
-  {
-    id: 'g15', title: 'Mortal Kombat 1', genre: 'Файтинг', price: 1740,
-    badge: '🔥 Акция', badgeType: 'badge-sale',
-    image: 'image/mk1.jpg'
-  },
-  {
-    id: 'g16', title: 'Silent Hill 2 Remake', genre: 'Хоррор', price: 3999,
-    badge: '', badgeType: '',
-    image: 'image/silent_hill2.jpg'
-  },
-  {
-    id: 'g17', title: 'The Forest', genre: 'Выживание', price: 435,
-    badge: '', badgeType: '',
-    image: 'image/the_forest.jpg'
-  }
+  { id: 'g1', title: 'ВЕДЬМАК 3', genre: 'RPG', price: 4493, badge: '🔥 Хит продаж', badgeType: '', image: '../image/witcher3.jpg' },
+  { id: 'g2', title: 'РДР 2', genre: 'Экшен', price: 3599, badge: '⚡ Новинка', badgeType: 'badge-new', image: '../image/rdr2.jpg' },
+  { id: 'g3', title: 'ГТА 6', genre: 'Экшен', price: 7999, badge: '🔥 Акция', badgeType: 'badge-sale', timer: '05:24:15', image: '../image/gta6.png' },
+  { id: 'g4', title: 'САБАНВТИКА 2', genre: 'Выживание', price: 1800, badge: '🔥 Хит продаж', badgeType: '', image: '../image/subnautica2.jpg' },
+  { id: 'g5', title: 'Watch Dogs', genre: 'Экшен', price: 1099, badge: '', badgeType: '', image: '../image/watchdogs1.jpg' },
+  { id: 'g6', title: 'Watch Dogs 2', genre: 'Экшен', price: 2499, badge: '', badgeType: '', image: '../image/watchdogs2.jpg' },
+  { id: 'g7', title: 'PRAGMATA', genre: 'Экшен', price: 3500, badge: '⚡ Новинка', badgeType: 'badge-new', image: '../image/pragmata.jpg' },
+  { id: 'g8', title: '007 First Light', genre: 'Экшен', price: 4591, badge: '⚡ Новинка', badgeType: 'badge-new', image: '../image/007-first-light.jpg' },
+  { id: 'g9', title: 'The Last of Us Part I', genre: 'Экшен', price: 6520, badge: '🔥 Хит продаж', badgeType: '', image: '../image/tlou1.jpg' },
+  { id: 'g10', title: 'The Last of Us Part II Remastered', genre: 'Экшен', price: 2897, badge: '', badgeType: '', image: '../image/tlou2.jpg' },
+  { id: 'g11', title: 'Forza Horizon 5', genre: 'Гонки', price: 2999, badge: '🔥 Хит продаж', badgeType: '', image: '../image/forza5.jpg' },
+  { id: 'g12', title: 'Forza Horizon 6', genre: 'Гонки', price: 5299, badge: '⚡ Новинка', badgeType: 'badge-new', image: '../image/forza6.jpg' },
+  { id: 'g13', title: 'Hollow Knight: Silksong', genre: 'Экшен', price: 710, badge: '⚡ Новинка', badgeType: 'badge-new', image: '../image/silksong.jpg' },
+  { id: 'g14', title: 'Mortal Kombat 11', genre: 'Файтинг', price: 507, badge: '', badgeType: '', image: '../image/mk11.jpg' },
+  { id: 'g15', title: 'Mortal Kombat 1', genre: 'Файтинг', price: 1740, badge: '🔥 Акция', badgeType: 'badge-sale', image: '../image/mk1.jpg' },
+  { id: 'g16', title: 'Silent Hill 2 Remake', genre: 'Хоррор', price: 3999, badge: '', badgeType: '', image: '../image/silent_hill2.jpg' },
+  { id: 'g17', title: 'The Forest', genre: 'Выживание', price: 435, badge: '', badgeType: '', image: '../image/the_forest.jpg' }
 ];
 
-const PROMOS = { GAME10: 0.10, CD2024: 0.15 };
+const PROMOS = { GAME2026: 0.20, GAME10: 0.10, CD2024: 0.15 };
 const FREE_DELIVERY_FROM = 3000;
 const MAX_QTY = 10;
 const CART_KEY = 'gamecd_cart';
 const FORM_KEY = 'gamecd_form';
-const PRESELECT_KEY = 'gamecd_preselect';
 
 function getCart() {
   try { return JSON.parse(localStorage.getItem(CART_KEY) || '[]'); }
@@ -117,7 +48,6 @@ function updateCartBadge(pulse) {
   }
 }
 
-/* УВЕДОМЛЕНИЕ */
 function showToast(text) {
   let container = document.getElementById('toastContainer');
   if (!container) {
@@ -136,21 +66,10 @@ function showToast(text) {
   }, 1800);
 }
 
-/* КАТАЛОГ */
 const catalogEl = document.getElementById('catalog');
 
 if (catalogEl) {
-  const gameSelect = document.getElementById('game');
   const gamesCount = document.getElementById('gamesCount');
-
-  if (gameSelect) {
-    GAMES.forEach(function (game) {
-      const option = document.createElement('option');
-      option.value = game.id;
-      option.textContent = game.title + ' — ' + money(game.price);
-      gameSelect.appendChild(option);
-    });
-  }
 
   function getFilters() {
     const minVal = Number(document.getElementById('priceMin').value);
@@ -264,13 +183,7 @@ if (catalogEl) {
       existing.qty = Math.min(MAX_QTY, existing.qty + 1);
       existing.image = game.image;
     } else {
-      cart.push({
-        id: game.id,
-        title: game.title,
-        price: game.price,
-        qty: 1,
-        image: game.image
-      });
+      cart.push({ id: game.id, title: game.title, price: game.price, qty: 1, image: game.image });
     }
 
     saveCartToStorage(cart);
@@ -289,11 +202,10 @@ if (catalogEl) {
     card.classList.add('selected');
     setTimeout(function () { card.classList.remove('selected'); }, 700);
 
-    const originalText = 'Выбрать';
     btn.textContent = '✓ В корзине';
     btn.classList.add('added');
     setTimeout(function () {
-      btn.textContent = originalText;
+      btn.textContent = 'Выбрать';
       btn.classList.remove('added');
     }, 900);
 

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Регистрация — GameCD</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="index.html" class="logo">GAME<span>CD</span></a>
+
+    <nav class="top-nav">
+      <a href="index.html#catalogSection" class="nav-pill">▦ Каталог</a>
+      <a href="index.html#catalogSection" class="nav-link">Steam</a>
+      <a href="index.html#catalogSection" class="nav-link">PlayStation</a>
+      <a href="index.html#catalogSection" class="nav-link">Xbox</a>
+      <a href="cart.html#orderSection" class="nav-link">Донат</a>
+      <a href="cart.html" class="nav-link">Корзина</a>
+    </nav>
+
+    <div class="top-actions">
+      <a href="index.html#catalogSection" class="icon-btn" title="Поиск">🔍</a>
+      <a href="account.html" class="icon-btn" title="Профиль">♥</a>
+      <a href="cart.html" class="icon-btn cart-icon" title="Корзина">🛒<span id="cartBadge" class="cart-badge">0</span></a>
+      <nav class="header-nav" id="headerNav"></nav>
+    </div>
+  </div>
+</header>
+
+<main class="page-wrap">
+  <section class="auth-page">
+    <h2>Регистрация</h2>
+    <form id="registerForm" novalidate>
+      <div class="field">
+        <label for="regName">ФИО *</label>
+        <input type="text" id="regName" placeholder="Сумбаадай Айдемир Юрьевич" autocomplete="name">
+        <span class="error" id="err-regName"></span>
+      </div>
+
+      <div class="field">
+        <label for="regEmail">E-mail *</label>
+        <input type="text" id="regEmail" placeholder="Aydemir7949@gmail.com" autocomplete="username">
+        <span class="error" id="err-regEmail"></span>
+      </div>
+
+      <div class="field">
+        <label for="regPhone">Телефон *</label>
+        <input type="text" id="regPhone" placeholder="89527521852" autocomplete="tel">
+        <span class="error" id="err-regPhone"></span>
+      </div>
+
+      <div class="field">
+        <label for="regPassword">Пароль *</label>
+        <input type="password" id="regPassword" placeholder="Минимум 6 символов" autocomplete="new-password">
+        <span class="error" id="err-regPassword"></span>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" id="registerBtn">Зарегистрироваться</button>
+        <a href="login.html" style="align-self:center;color:#a29bfe;text-decoration:none;font-size:14px;">Уже есть аккаунт? Войти</a>
+      </div>
+    </form>
+  </section>
+</main>
+
+<script src="../js/auth.js"></script>
+<script src="../js/auth-pages.js"></script>
+</body>
+</html>

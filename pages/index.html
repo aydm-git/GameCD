@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GameCD — каталог компьютерных игр на CD</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../css/styles.css">
 </head>
 <body>
 
@@ -13,10 +13,10 @@
     <a href="index.html" class="logo">GAME<span>CD</span></a>
 
     <nav class="top-nav">
-      <a href="index.html#catalogSection" class="nav-pill active">▦ Каталог</a>
-      <a href="index.html#catalogSection" class="nav-link">Steam</a>
-      <a href="index.html#catalogSection" class="nav-link">PlayStation</a>
-      <a href="index.html#catalogSection" class="nav-link">Xbox</a>
+      <a href="#catalogSection" class="nav-pill active">▦ Каталог</a>
+      <a href="#catalogSection" class="nav-link">Steam</a>
+      <a href="#catalogSection" class="nav-link">PlayStation</a>
+      <a href="#catalogSection" class="nav-link">Xbox</a>
       <a href="cart.html#orderSection" class="nav-link">Донат</a>
       <a href="cart.html" class="nav-link">Корзина</a>
     </nav>
@@ -53,78 +53,33 @@
           <input type="number" id="priceMax" placeholder="до 12377" min="0">
         </div>
 
-        <label class="radio-row">
-          <input type="radio" name="priceRange" value="0-1500">
-          <span class="radio-dot"></span>до 1 500 ₽
-        </label>
-        <label class="radio-row">
-          <input type="radio" name="priceRange" value="1500-3000">
-          <span class="radio-dot"></span>1 500 ₽ — 3 000 ₽
-        </label>
-        <label class="radio-row">
-          <input type="radio" name="priceRange" value="3000-99999">
-          <span class="radio-dot"></span>3 000 ₽ и дороже
-        </label>
-        <label class="radio-row">
-          <input type="radio" name="priceRange" value="all" checked>
-          <span class="radio-dot"></span>Неважно
-        </label>
+        <label class="radio-row"><input type="radio" name="priceRange" value="0-1500"><span class="radio-dot"></span>до 1 500 ₽</label>
+        <label class="radio-row"><input type="radio" name="priceRange" value="1500-3000"><span class="radio-dot"></span>1 500 ₽ — 3 000 ₽</label>
+        <label class="radio-row"><input type="radio" name="priceRange" value="3000-99999"><span class="radio-dot"></span>3 000 ₽ и дороже</label>
+        <label class="radio-row"><input type="radio" name="priceRange" value="all" checked><span class="radio-dot"></span>Неважно</label>
       </div>
 
       <div class="filter-block">
-        <label class="toggle-row">
-          <span>Премиум скидки</span>
-          <input type="checkbox" id="togglePremium">
-          <span class="toggle"></span>
-        </label>
+        <label class="toggle-row"><span>Премиум скидки</span><input type="checkbox" id="togglePremium"><span class="toggle"></span></label>
       </div>
 
       <div class="filter-block">
         <h3>Категории</h3>
-        <label class="radio-row">
-          <input type="radio" name="genreFilter" value="all" checked>
-          <span class="radio-dot"></span>Лидеры продаж
-        </label>
-        <label class="radio-row">
-          <input type="radio" name="genreFilter" value="RPG">
-          <span class="radio-dot"></span>RPG
-        </label>
-        <label class="radio-row">
-          <input type="radio" name="genreFilter" value="Экшен">
-          <span class="radio-dot"></span>Экшен
-        </label>
-        <label class="radio-row">
-          <input type="radio" name="genreFilter" value="Гонки">
-          <span class="radio-dot"></span>Гонки
-        </label>
-        <label class="radio-row">
-          <input type="radio" name="genreFilter" value="Файтинг">
-          <span class="radio-dot"></span>Файтинг
-        </label>
-        <label class="radio-row">
-          <input type="radio" name="genreFilter" value="Хоррор">
-          <span class="radio-dot"></span>Хоррор
-        </label>
-        <label class="radio-row">
-          <input type="radio" name="genreFilter" value="Выживание">
-          <span class="radio-dot"></span>Выживание
-        </label>
+        <label class="radio-row"><input type="radio" name="genreFilter" value="all" checked><span class="radio-dot"></span>Лидеры продаж</label>
+        <label class="radio-row"><input type="radio" name="genreFilter" value="RPG"><span class="radio-dot"></span>RPG</label>
+        <label class="radio-row"><input type="radio" name="genreFilter" value="Экшен"><span class="radio-dot"></span>Экшен</label>
+        <label class="radio-row"><input type="radio" name="genreFilter" value="Гонки"><span class="radio-dot"></span>Гонки</label>
+        <label class="radio-row"><input type="radio" name="genreFilter" value="Файтинг"><span class="radio-dot"></span>Файтинг</label>
+        <label class="radio-row"><input type="radio" name="genreFilter" value="Хоррор"><span class="radio-dot"></span>Хоррор</label>
+        <label class="radio-row"><input type="radio" name="genreFilter" value="Выживание"><span class="radio-dot"></span>Выживание</label>
       </div>
 
       <div class="filter-block">
-        <label class="toggle-row">
-          <span>Бандл</span>
-          <input type="checkbox" id="toggleBundle">
-          <span class="toggle"></span>
-        </label>
+        <label class="toggle-row"><span>Бандл</span><input type="checkbox" id="toggleBundle"><span class="toggle"></span></label>
       </div>
 
       <div class="filter-block">
-        <label class="toggle-row">
-          <span>Только в наличии</span>
-          <input type="checkbox" id="toggleStock" checked>
-          <span class="toggle"></span>
-        </label>
+        <label class="toggle-row"><span>Только в наличии</span><input type="checkbox" id="toggleStock" checked><span class="toggle"></span></label>
       </div>
 
       <details class="acc" open>
@@ -157,7 +112,12 @@
 
       <div class="search-sort-row">
         <div class="search-box">
-          <span class="search-ico">🔍</span>
+          <span class="search-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
           <input type="text" id="catalogSearch" placeholder="Искать в каталоге GameCD">
         </div>
         <select id="catalogSort" class="sort-select">
@@ -183,7 +143,7 @@
 
 </main>
 
-<script src="auth.js"></script>
-<script src="shop.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/shop.js"></script>
 </body>
 </html>
