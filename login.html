@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вход — GameCD</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <a href="index.html">
+        <h1>🎮 GameCD</h1>
+        <p>Интернет-магазин компьютерных игр на CD-дисках</p>
+      </a>
+    </div>
+    <nav class="header-nav" id="headerNav"></nav>
+  </div>
+</header>
+
+<main>
+  <section class="auth-page">
+    <h2>Вход в личный кабинет</h2>
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <label for="loginEmail">E-mail *</label>
+        <input type="text" id="loginEmail" placeholder="ivan@mail.ru" autocomplete="username">
+        <span class="error" id="err-loginEmail"></span>
+      </div>
+
+      <div class="field">
+        <label for="loginPassword">Пароль *</label>
+        <input type="password" id="loginPassword" placeholder="Минимум 6 символов" autocomplete="current-password">
+        <span class="error" id="err-loginPassword"></span>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" id="loginBtn">Войти</button>
+        <a href="register.html" style="align-self:center;color:#a29bfe;text-decoration:none;font-size:14px;">Нет аккаунта? Зарегистрироваться</a>
+      </div>
+    </form>
+  </section>
+</main>
+
+<script src="auth.js"></script>
+<script src="auth-pages.js"></script>
+</body>
+</html>

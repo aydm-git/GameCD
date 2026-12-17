@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Корзина и заказ — GameCD</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="index.html" class="logo">GAME<span>CD</span></a>
+
+    <nav class="top-nav">
+      <a href="index.html#catalogSection" class="nav-pill">▦ Каталог</a>
+      <a href="index.html#catalogSection" class="nav-link">Steam</a>
+      <a href="index.html#catalogSection" class="nav-link">PlayStation</a>
+      <a href="index.html#catalogSection" class="nav-link">Xbox</a>
+      <a href="cart.html#orderSection" class="nav-link">Донат</a>
+      <a href="cart.html" class="nav-link">Корзина</a>
+    </nav>
+
+    <div class="top-actions">
+      <a href="index.html#catalogSection" class="icon-btn" title="Поиск">🔍</a>
+      <a href="account.html" class="icon-btn" title="Профиль">♥</a>
+      <a href="cart.html" class="icon-btn cart-icon" title="Корзина">🛒<span id="cartBadge" class="cart-badge">0</span></a>
+      <nav class="header-nav" id="headerNav"></nav>
+    </div>
+  </div>
+</header>
+
+<main class="page-wrap">
+
+  <div class="breadcrumbs">
+    <a href="index.html">Главная</a>
+    <span>|</span>
+    <span class="current">Корзина и заказ</span>
+  </div>
+
+  <div class="page-title-row">
+    <h1>Корзина и заказ</h1>
+  </div>
+
+  <a href="index.html#catalogSection" class="back-link">← Вернуться в каталог</a>
+
+  <div class="cart-layout">
+
+    <section id="orderSection">
+      <h2>Форма заказа</h2>
+      <form id="orderForm" novalidate>
+        <div class="grid">
+          <div class="field">
+            <label for="name">ФИО покупателя *</label>
+            <input type="text" id="name" placeholder="Иванов Иван Иванович" autocomplete="name">
+            <span class="error" id="err-name"></span>
+          </div>
+
+          <div class="field">
+            <label for="email">E-mail *</label>
+            <input type="text" id="email" placeholder="ivan@mail.ru" autocomplete="email">
+            <span class="error" id="err-email"></span>
+          </div>
+
+          <div class="field">
+            <label for="phone">Телефон *</label>
+            <input type="text" id="phone" placeholder="+7 (999) 123-45-67" autocomplete="tel">
+            <span class="error" id="err-phone"></span>
+          </div>
+
+          <div class="field">
+            <label for="game">Игра на CD *</label>
+            <select id="game"><option value="">— выберите игру —</option></select>
+            <span class="error" id="err-game"></span>
+          </div>
+
+          <div class="field">
+            <label for="qty">Количество дисков *</label>
+            <input type="number" id="qty" value="1" min="1" max="10" step="1">
+            <small>Скидка: от 3 шт. — 10 %, от 5 шт. — 15 %</small>
+            <span class="error" id="err-qty"></span>
+          </div>
+
+          <div class="field">
+            <label for="promo">Промокод</label>
+            <input type="text" id="promo" placeholder="GAME10 или CD2024">
+            <span class="error" id="err-promo"></span>
+          </div>
+        </div>
+
+        <fieldset class="delivery">
+          <legend>Способ доставки</legend>
+          <label><input type="radio" name="delivery" value="0" checked> Самовывоз — 0 ₽</label>
+          <label><input type="radio" name="delivery" value="300"> Курьер по городу — 300 ₽</label>
+          <label><input type="radio" name="delivery" value="150"> Почта России — 150 ₽</label>
+        </fieldset>
+
+        <div class="field checkbox">
+          <label><input type="checkbox" id="gift"> Подарочная упаковка (+5 % к стоимости)</label>
+        </div>
+
+        <div class="field checkbox">
+          <label><input type="checkbox" id="agree"> Я согласен с условиями обработки заказа *</label>
+          <span class="error" id="err-agree"></span>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" id="addBtn">Добавить в корзину</button>
+          <button type="reset" class="secondary">Сбросить форму</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="cartSection">
+      <h2>Корзина покупателя</h2>
+
+      <p id="cartEmpty" class="empty">Корзина пуста. Добавьте игры с помощью формы заказа.</p>
+
+      <table id="cartTable" class="cart-table" style="display:none">
+        <thead>
+          <tr>
+            <th>Игра</th><th>Цена</th><th>Кол-во</th><th>Скидка</th><th>Сумма</th><th></th>
+          </tr>
+        </thead>
+        <tbody id="cartBody"></tbody>
+      </table>
+
+      <div id="cartSummary" class="summary"></div>
+
+      <div class="cart-actions">
+        <button type="button" id="checkoutBtn" disabled>Оформить заказ</button>
+        <button type="button" id="clearCartBtn" class="secondary">Очистить корзину</button>
+      </div>
+
+      <div id="orderResult" class="result" style="display:none"></div>
+    </section>
+
+  </div>
+
+</main>
+
+<script src="auth.js"></script>
+<script src="shop.js"></script>
+<script src="cart.js"></script>
+</body>
+</html>

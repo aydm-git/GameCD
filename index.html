@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GameCD — каталог компьютерных игр на CD</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="index.html" class="logo">GAME<span>CD</span></a>
+
+    <nav class="top-nav">
+      <a href="index.html#catalogSection" class="nav-pill active">▦ Каталог</a>
+      <a href="index.html#catalogSection" class="nav-link">Steam</a>
+      <a href="index.html#catalogSection" class="nav-link">PlayStation</a>
+      <a href="index.html#catalogSection" class="nav-link">Xbox</a>
+      <a href="cart.html#orderSection" class="nav-link">Донат</a>
+      <a href="cart.html" class="nav-link">Корзина</a>
+    </nav>
+
+    <div class="top-actions">
+      <button type="button" class="icon-btn" id="topSearchBtn" title="Поиск">🔍</button>
+      <a href="account.html" class="icon-btn" title="Профиль">♥</a>
+      <a href="cart.html" class="icon-btn cart-icon" title="Корзина">🛒<span id="cartBadge" class="cart-badge">0</span></a>
+      <nav class="header-nav" id="headerNav"></nav>
+    </div>
+  </div>
+</header>
+
+<main class="page-wrap">
+
+  <div class="breadcrumbs">
+    <a href="index.html">Главная</a>
+    <span>|</span>
+    <span class="current">Каталог</span>
+  </div>
+
+  <div class="page-title-row">
+    <h1>Каталог</h1>
+    <span class="games-count" id="gamesCount">17 игр</span>
+  </div>
+
+  <div class="catalog-layout">
+
+    <aside class="sidebar">
+      <div class="filter-block">
+        <h3>Цена</h3>
+        <div class="price-inputs">
+          <input type="number" id="priceMin" placeholder="от 9" min="0">
+          <input type="number" id="priceMax" placeholder="до 12377" min="0">
+        </div>
+
+        <label class="radio-row">
+          <input type="radio" name="priceRange" value="0-1500">
+          <span class="radio-dot"></span>до 1 500 ₽
+        </label>
+        <label class="radio-row">
+          <input type="radio" name="priceRange" value="1500-3000">
+          <span class="radio-dot"></span>1 500 ₽ — 3 000 ₽
+        </label>
+        <label class="radio-row">
+          <input type="radio" name="priceRange" value="3000-99999">
+          <span class="radio-dot"></span>3 000 ₽ и дороже
+        </label>
+        <label class="radio-row">
+          <input type="radio" name="priceRange" value="all" checked>
+          <span class="radio-dot"></span>Неважно
+        </label>
+      </div>
+
+      <div class="filter-block">
+        <label class="toggle-row">
+          <span>Премиум скидки</span>
+          <input type="checkbox" id="togglePremium">
+          <span class="toggle"></span>
+        </label>
+      </div>
+
+      <div class="filter-block">
+        <h3>Категории</h3>
+        <label class="radio-row">
+          <input type="radio" name="genreFilter" value="all" checked>
+          <span class="radio-dot"></span>Лидеры продаж
+        </label>
+        <label class="radio-row">
+          <input type="radio" name="genreFilter" value="RPG">
+          <span class="radio-dot"></span>RPG
+        </label>
+        <label class="radio-row">
+          <input type="radio" name="genreFilter" value="Экшен">
+          <span class="radio-dot"></span>Экшен
+        </label>
+        <label class="radio-row">
+          <input type="radio" name="genreFilter" value="Гонки">
+          <span class="radio-dot"></span>Гонки
+        </label>
+        <label class="radio-row">
+          <input type="radio" name="genreFilter" value="Файтинг">
+          <span class="radio-dot"></span>Файтинг
+        </label>
+        <label class="radio-row">
+          <input type="radio" name="genreFilter" value="Хоррор">
+          <span class="radio-dot"></span>Хоррор
+        </label>
+        <label class="radio-row">
+          <input type="radio" name="genreFilter" value="Выживание">
+          <span class="radio-dot"></span>Выживание
+        </label>
+      </div>
+
+      <div class="filter-block">
+        <label class="toggle-row">
+          <span>Бандл</span>
+          <input type="checkbox" id="toggleBundle">
+          <span class="toggle"></span>
+        </label>
+      </div>
+
+      <div class="filter-block">
+        <label class="toggle-row">
+          <span>Только в наличии</span>
+          <input type="checkbox" id="toggleStock" checked>
+          <span class="toggle"></span>
+        </label>
+      </div>
+
+      <details class="acc" open>
+        <summary>Платформа</summary>
+        <div class="acc-body">
+          <label class="radio-row"><input type="checkbox" checked><span class="radio-dot"></span>PC (CD)</label>
+          <label class="radio-row"><input type="checkbox"><span class="radio-dot"></span>PlayStation</label>
+          <label class="radio-row"><input type="checkbox"><span class="radio-dot"></span>Xbox</label>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>Сервис активации</summary>
+        <div class="acc-body">
+          <label class="radio-row"><input type="checkbox" checked><span class="radio-dot"></span>Steam</label>
+          <label class="radio-row"><input type="checkbox"><span class="radio-dot"></span>Epic Games</label>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>Регион активации</summary>
+        <div class="acc-body">
+          <label class="radio-row"><input type="checkbox" checked><span class="radio-dot"></span>Россия / СНГ</label>
+          <label class="radio-row"><input type="checkbox"><span class="radio-dot"></span>Европа</label>
+        </div>
+      </details>
+    </aside>
+
+    <div class="catalog-main">
+
+      <div class="search-sort-row">
+        <div class="search-box">
+          <span class="search-ico">🔍</span>
+          <input type="text" id="catalogSearch" placeholder="Искать в каталоге GameCD">
+        </div>
+        <select id="catalogSort" class="sort-select">
+          <option value="popular">Популярные</option>
+          <option value="cheap">Сначала дешёвые</option>
+          <option value="expensive">Сначала дорогие</option>
+        </select>
+      </div>
+
+      <div class="filter-chips">
+        <span class="chip">Только в наличии <button type="button" id="chipStock">✕</button></span>
+        <button type="button" class="chip chip-clear" id="chipClear">Очистить всё ✕</button>
+        <a href="cart.html" class="chip chip-cart">🛒 Перейти к заказу</a>
+      </div>
+
+      <section id="catalogSection">
+        <h2 class="section-hidden-title">Игры</h2>
+        <div class="catalog" id="catalog"></div>
+      </section>
+
+    </div>
+  </div>
+
+</main>
+
+<script src="auth.js"></script>
+<script src="shop.js"></script>
+</body>
+</html>
