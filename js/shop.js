@@ -1,10 +1,10 @@
 'use strict';
 
 const GAMES = [
-  { id: 'g1', title: 'ВЕДЬМАК 3', genre: 'RPG', price: 4493, badge: '🔥 Хит продаж', badgeType: '', image: '../image/witcher3.jpg' },
-  { id: 'g2', title: 'РДР 2', genre: 'Экшен', price: 3599, badge: '⚡ Новинка', badgeType: 'badge-new', image: '../image/rdr2.jpg' },
-  { id: 'g3', title: 'ГТА 6', genre: 'Экшен', price: 7999, badge: '🔥 Акция', badgeType: 'badge-sale', timer: '05:24:15', image: '../image/gta6.png' },
-  { id: 'g4', title: 'САБАНВТИКА 2', genre: 'Выживание', price: 1800, badge: '🔥 Хит продаж', badgeType: '', image: '../image/subnautica2.jpg' },
+  { id: 'g1', title: 'The Witcher 3', genre: 'RPG', price: 4493, badge: '🔥 Хит продаж', badgeType: '', image: '../image/witcher3.jpg' },
+  { id: 'g2', title: 'Red Dead Redemtion 2', genre: 'Экшен', price: 3599, badge: '⚡ Новинка', badgeType: 'badge-new', image: '../image/rdr2.jpg' },
+  { id: 'g3', title: 'Grand theft auto 6', genre: 'Экшен', price: 7999, badge: '🔥 Акция', badgeType: 'badge-sale', timer: '05:24:15', image: '../image/gta6.png' },
+  { id: 'g4', title: 'Subnautica 2', genre: 'Выживание', price: 1800, badge: '🔥 Хит продаж', badgeType: '', image: '../image/subnautica2.jpg' },
   { id: 'g5', title: 'Watch Dogs', genre: 'Экшен', price: 1099, badge: '', badgeType: '', image: '../image/watchdogs1.jpg' },
   { id: 'g6', title: 'Watch Dogs 2', genre: 'Экшен', price: 2499, badge: '', badgeType: '', image: '../image/watchdogs2.jpg' },
   { id: 'g7', title: 'PRAGMATA', genre: 'Экшен', price: 3500, badge: '⚡ Новинка', badgeType: 'badge-new', image: '../image/pragmata.jpg' },
